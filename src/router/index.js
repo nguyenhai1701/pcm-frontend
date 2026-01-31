@@ -8,25 +8,29 @@ import Courts from "../views/Courts.vue"
 import Booking from "../views/Booking.vue"
 
 const routes = [
+  // 👉 MỞ WEB LÀ VÀO LOGIN
+  { path: "/", redirect: "/login" },
+
   { path: "/login", component: Login },
 
   {
-    path: "/",
+    path: "/app",              // 👈 đổi sang /app cho rõ ràng sau khi login
     component: MainLayout,
     children: [
-      { path: "", component: Dashboard },
-      { path: "members", component: Members },
+      { path: "", component: Dashboard },        // /app
+      { path: "members", component: Members },   // /app/members
       { path: "courts", component: Courts },
       { path: "bookings", component: Booking },
       { path: "finance", component: () => import("../views/Finance.vue") },
       { path: "news", component: () => import("../views/News.vue") },
       { path: "matches", component: () => import("../views/Matches.vue") },
       { path: "duels", component: () => import("../views/Duels.vue") },
-      { path: "minigames", component: () => import("../views/MiniGames.vue") },
-      { path: "members", component: () => import("../views/Members.vue") }
-
+      { path: "minigames", component: () => import("../views/MiniGames.vue") }
     ],
   },
+
+  // 👉 nếu gõ link sai → về login
+  { path: "/:pathMatch(.*)*", redirect: "/login" },
 ]
 
 const router = createRouter({
